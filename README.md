@@ -6,7 +6,7 @@
 
 ## El problema
 
-Estimar cuánto cae la demanda cuando sube el precio parece trivial: se regresa log(cantidad) sobre log(precio) y el coeficiente es la elasticidad. No es tan fácil. **Precio y cantidad se determinan a la vez** —la oferta y la demanda se cruzan en el mercado—, así que un OLS ingenuo no mide la elasticidad de demanda: mezcla el movimiento de las dos curvas. Cuando hay un shock de demanda positivo, el minorista tiende a no descontar (o subir el precio), de modo que precio alto y cantidad alta aparecen juntos y el OLS sesga la elasticidad **hacia cero**.
+Estimar cuánto cae la demanda cuando sube el precio parece trivial, en defintiva se hace una regresión log(cantidad) sobre log(precio) y el coeficiente es la elasticidad, aunque en realidad no es tan fácil. Esto se debe a que el **Precio y la cantidad se determinan a la vez** —la oferta y la demanda se cruzan en el mercado—, así que un OLS ingenuo no mide la elasticidad de demanda, si no que mezcla el movimiento de las dos curvas. Cuando hay un shock de demanda positivo, el minorista tiende a no subir el precio, de modo que precio alto y cantidad alta aparecen juntos y el OLS sesga la elasticidad **hacia cero**.
 
 Para identificar la curva de demanda hace falta un **instrumento**: algo que mueva el precio pero que no afecte a la cantidad salvo a través del precio (restricción de exclusión).
 
@@ -58,17 +58,17 @@ Tres lecturas:
 - **Bajo distintos efectos fijos** el IV de coste se mueve poco: −3,52 (solo producto) → −3,80 (producto+semana) → −3,81 (producto+semana+tienda). Estable una vez se controla la estacionalidad semanal.
 - **Por marca**, las dos líderes están bien identificadas y son muy elásticas (Tropicana −5,4; Minute Maid −5,0; primera etapa fuerte). Las marcas con menor cuota salen todavía más elásticas (Florida −10,3, F=44; la marca blanca DOM −13,6, F=555): el patrón —a menor cuota, mayor elasticidad residual— es económicamente coherente, aunque las magnitudes extremas piden cautela (pocos UPC y menos variación de coste por producto). **HH es el único caso de instrumento débil** (F≈0,6): su coste apenas varía y su estimación (−19,8, con un IC que va de −69 a +29) no debe interpretarse. Tratarla como fiable sería el error clásico que este análisis evita.
 
-## Límites (lo que este análisis no demuestra)
+## Límites del análisis
 
 - **La exclusión del instrumento de coste no es verificable.** Si Dominick's ajustara sus márgenes anticipando la demanda local, el precio mayorista podría correlacionar con shocks de demanda. El argumento a favor es que los precios mayoristas los fija sobre todo el fabricante a escala nacional, poco sensibles a la demanda semanal de una cadena; pero no es una prueba, es un supuesto razonable. Reduce la confianza en el valor exacto, no en la dirección del resultado.
 - **El coste de DFF es, según su documentación, un coste medio de adquisición** (promedio suavizado del inventario), no el precio de reposición al día. Como error de medición clásico en el instrumento, esto debilita la primera etapa pero no sesga el IV; con F ≈ 8.600, en la práctica es irrelevante.
 - **La forma log-log impone elasticidad constante.** El −3,8 es un promedio local en el rango de precios observado, no una ley para cualquier precio.
 - El **IV de promoción** conviene leerlo como una **cota superior** de la magnitud, no como una estimación alternativa igual de válida.
-- Es un ejercicio de cartera/exploratorio: la identificación es seria, pero no sustituye a un estudio con validación adicional antes de usarlo para una decisión de precios real.
+- Es un ejercicio de cartera/exploratorio, si la identificación es seria, pero no sustituye a un estudio con validación adicional antes de usarlo para una decisión de precios real.
 
 ## Por qué esto importa para una decisión de precios
 
-Una elasticidad de −3,8 no es un dato académico: dice que en esta categoría **subir precios de forma agresiva destruye ingresos**, porque el volumen que se pierde supera con creces al margen que se gana por unidad. Y la diferencia entre hacerlo bien o mal no es menor: el OLS ingenuo habría dado −3,3, y decidir una política de precios sobre una elasticidad mal identificada es exactamente cómo se dejan ingresos sobre la mesa. Estimar la elasticidad *correcta* —separando la respuesta real al precio del efecto de las promociones— es lo que convierte un número en una decisión defendible.
+Una elasticidad de −3,8 nos dice que en esta categoría **subir precios de forma agresiva destruye ingresos**, porque el volumen que se pierde supera con creces al margen que se gana por unidad. Y la diferencia entre hacerlo bien o mal no es menor, donde el OLS habría dado −3,3, y decidir una política de precios sobre una elasticidad mal identificada es exactamente cómo se dejan ingresos sobre la mesa. Estimar la elasticidad *correcta* —separando la respuesta real al precio del efecto de las promociones— es lo que convierte un número en la decisión correcta.
 
 ## Reproducir
 
