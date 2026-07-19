@@ -66,6 +66,10 @@ Tres lecturas:
 - El **IV de promoción** conviene leerlo como una **cota superior** de la magnitud, no como una estimación alternativa igual de válida.
 - Es un ejercicio de cartera/exploratorio: la identificación es seria, pero no sustituye a un estudio con validación adicional antes de usarlo para una decisión de precios real.
 
+## Por qué esto importa para una decisión de precios
+
+Una elasticidad de −3,8 no es un dato académico: dice que en esta categoría **subir precios de forma agresiva destruye ingresos**, porque el volumen que se pierde supera con creces al margen que se gana por unidad. Y la diferencia entre hacerlo bien o mal no es menor: el OLS ingenuo habría dado −3,3, y decidir una política de precios sobre una elasticidad mal identificada es exactamente cómo se dejan ingresos sobre la mesa. Estimar la elasticidad *correcta* —separando la respuesta real al precio del efecto de las promociones— es lo que convierte un número en una decisión defendible.
+
 ## Reproducir
 
 ```bash
